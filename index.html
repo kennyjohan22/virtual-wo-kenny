@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digitalis - Virtual Wedding Planner</title>
+    <meta
+      name="description"
+      content="Digitalis is a private wedding command center for Indonesian couples to manage tasks, vendors, budgets, guests, payments, and deadlines."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="src/app/globals.css" />
+  </head>
+  <body>
+    <div class="texture"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <main id="authScreen" class="auth-screen screen is-active">
+      <section class="auth-hero">
+        <div class="brand-lockup">
+          <span class="brand-mark">Digitalis</span>
+          <span class="brand-kicker">Virtual wedding planner</span>
+        </div>
+        <div class="auth-copy">
+          <p class="eyebrow">Semua persiapan nikah kamu dalam satu dashboard.</p>
+          <h1>Your wedding command center from checklist to wedding day.</h1>
+          <p>
+            Track tasks, vendors, budget, payments, guests, and reminders in one private workspace built for Indonesian weddings.
+          </p>
+        </div>
+        <div class="photo-stack" aria-hidden="true">
+          <img src="assets/digitalis-wedding-photo.jpg" alt="" />
+          <div class="floating-note top">
+            <strong>42</strong>
+            <span>Default planning cards generated after setup</span>
+          </div>
+          <div class="floating-note bottom">
+            <strong>Rp</strong>
+            <span>Budget and vendor payments stay visible</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="auth-panel" aria-label="Digitalis account access">
+        <div class="auth-tabs" role="tablist" aria-label="Account mode">
+          <button class="is-active" id="loginTab" type="button">Login</button>
+          <button id="signupTab" type="button">Create Account</button>
+        </div>
+        <form id="authForm" class="form-grid">
+          <label class="field signup-only">
+            <span>Name</span>
+            <input id="authName" type="text" autocomplete="name" placeholder="Alya Pradita" />
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input id="authEmail" type="email" autocomplete="email" placeholder="alya@email.com" required />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input id="authPassword" type="password" autocomplete="current-password" placeholder="Minimum 6 characters" required />
+          </label>
+          <button class="primary-btn" id="authSubmit" type="submit">Login to Workspace</button>
+          <button class="secondary-btn" id="googleLogin" type="button">Continue with Google</button>
+          <div class="auth-actions">
+            <button id="forgotPassword" type="button">Forgot password?</button>
+            <button id="demoWorkspace" type="button">Try demo workspace</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <main id="setupScreen" class="setup-screen screen">
+      <section class="setup-card">
+        <div>
+          <p class="eyebrow">Wedding workspace setup</p>
+          <h1>Tell Digitalis about your wedding.</h1>
+          <p class="muted">
+            This creates your first board, timeline, budget baseline, vendor tracker, and checklist cards.
+          </p>
+        </div>
+        <form id="setupForm" class="setup-form">
+          <label class="field">
+            <span>Bride name</span>
+            <input name="brideName" required placeholder="Alya" />
+          </label>
+          <label class="field">
+            <span>Groom name</span>
+            <input name="groomName" required placeholder="Raka" />
+          </label>
+          <label class="field">
+            <span>Wedding date</span>
+            <input name="weddingDate" type="date" required />
+          </label>
+          <label class="field">
+            <span>Wedding city</span>
+            <input name="weddingCity" required placeholder="Jakarta" />
+          </label>
+          <label class="field">
+            <span>Wedding venue</span>
+            <input name="venueName" placeholder="The Dharmawangsa" />
+          </label>
+          <label class="field">
+            <span>Estimated guest count</span>
+            <input name="estimatedGuestCount" type="number" min="1" value="400" required />
+          </label>
+          <label class="field">
+            <span>Total wedding budget</span>
+            <input name="totalBudget" type="number" min="0" step="500000" value="350000000" required />
+          </label>
+          <label class="field">
+            <span>Planning stage</span>
+            <select name="planningStage">
+              <option>Just started</option>
+              <option>Venue hunting</option>
+              <option>Vendors shortlisted</option>
+              <option>Vendors booked</option>
+              <option>Invitations sent</option>
+              <option>Final month</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Wedding theme</span>
+            <input name="weddingTheme" placeholder="Modern adat garden" />
+          </label>
+          <label class="field">
+            <span>Main color palette</span>
+            <input name="colorPalette" placeholder="Ivory, sage, champagne" />
+          </label>
+          <label class="field">
+            <span>Ceremony type</span>
+            <select name="ceremonyType">
+              <option>Akad Nikah</option>
+              <option>Blessing Ceremony</option>
+              <option>Tea Pai</option>
+              <option>Adat Ceremony</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Reception type</span>
+            <select name="receptionType">
+              <option>Standing reception</option>
+              <option>Seated dinner</option>
+              <option>Intimate lunch</option>
+              <option>Outdoor garden party</option>
+            </select>
+          </label>
+          <label class="field checkbox-field">
+            <input name="hasWeddingOrganizer" type="checkbox" />
+            <span>We already have a wedding organizer</span>
+          </label>
+          <label class="field full">
+            <span>Notes</span>
+            <textarea name="notes" rows="4" placeholder="Family preferences, cultural events, special constraints, must-have vendors..."></textarea>
+          </label>
+          <label class="field full">
+            <span>Drop messy wedding info here</span>
+            <textarea
+              name="initialCapture"
+              rows="5"
+              placeholder="Paste vendor notes, WhatsApp snippets, payment info, guest changes, or deadlines. Example: Seroja Decor quote 78jt, DP 20jt due next Friday. Mom added 20 guests."
+            ></textarea>
+          </label>
+          <div class="setup-actions full">
+            <button class="secondary-btn" id="backToLogin" type="button">Back</button>
+            <button class="primary-btn" type="submit">Create Wedding Workspace</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <main id="appScreen" class="app-screen screen">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <span class="brand-mark">Digitalis</span>
+          <span id="workspaceCouple">Wedding Workspace</span>
+        </div>
+        <nav class="nav-list" aria-label="Workspace navigation">
+          <button class="nav-item is-active" data-view="dashboard" type="button">Dashboard</button>
+          <button class="nav-item" data-view="assistant" type="button">Assistant Inbox</button>
+          <button class="nav-item" data-view="board" type="button">Planning Board</button>
+          <button class="nav-item" data-view="budget" type="button">Budget</button>
+          <button class="nav-item" data-view="vendors" type="button">Vendors</button>
+          <button class="nav-item" data-view="guests" type="button">Guests</button>
+          <button class="nav-item" data-view="calendar" type="button">Calendar</button>
+          <button class="nav-item" data-view="parent" type="button">Parent View</button>
+          <button class="nav-item" data-view="whatsapp" type="button">WhatsApp</button>
+        </nav>
+        <div class="sidebar-footer">
+          <button id="resetWorkspace" class="ghost-btn" type="button">Reset demo data</button>
+          <button id="logoutButton" class="ghost-btn" type="button">Logout</button>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="viewEyebrow">Private command center</p>
+            <h1 id="viewTitle">Dashboard</h1>
+          </div>
+          <div class="topbar-actions">
+            <div class="wedding-date-pill" id="weddingDatePill">Wedding date</div>
+            <button class="secondary-btn" id="quickAddCard" type="button">Add Card</button>
+          </div>
+        </header>
+        <section id="viewRoot" class="view-root" aria-live="polite"></section>
+      </section>
+    </main>
+
+    <div id="modalLayer" class="modal-layer" aria-hidden="true"></div>
+    <input id="csvImportInput" type="file" accept=".csv,text/csv" hidden />
+
+    <script type="module">
+      import { bootDigitalis } from "./src/lib/digitalis/core.mjs";
+
+      const route = window.location.pathname.replace(/^\//, "").split("/")[0] || "dashboard";
+      bootDigitalis(route);
+    </script>
+  </body>
+</html>

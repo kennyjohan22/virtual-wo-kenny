@@ -1,0 +1,23 @@
+{
+  "name": "digitalis-virtual-wedding-planner",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first virtual wedding planner prototype built with Next.js for Digitalis.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "serve:static": "node server.js",
+    "check:modules": "for f in src/lib/digitalis/*.mjs src/app/*/components/*.mjs; do node --check \"$f\" || exit 1; done",
+    "verify": "npm run check:modules && npm run build"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "@next/swc-wasm-nodejs": "15.5.19",
+    "next": "15.5.19",
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  }
+}
